@@ -1,9 +1,9 @@
 class ForscoreCli < Formula
   desc "CLI tool for managing forScore metadata"
   homepage "https://github.com/danielhopkins/forscore-cli"
-  url "https://github.com/danielhopkins/forscore-cli/releases/download/v2.6.0/forscore-macos-arm64.tar.gz"
-  version "2.6.0"
-  sha256 "576f5258cef9401878a895ed9dded14cc6e84513ffbce79a9abc061fcc798b4d"
+  url "https://github.com/danielhopkins/forscore-cli/releases/download/v2.7.0/forscore-macos-arm64.tar.gz"
+  version "2.7.0"
+  sha256 "4bd9c39b033bc8140e7c5dc40634f08ff0a95f766dd30f3bb42cb11d105538a8"
   license "MIT"
 
   def install
