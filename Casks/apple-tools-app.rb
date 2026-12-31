@@ -1,6 +1,6 @@
 cask "apple-tools-app" do
-  version "26.1230.0"
-  sha256 "700fde3c767aba7bbaa94bdb67410e3e32db4ae0485046d38f1826ca1411dfa3"
+  version "26.1230.1"
+  sha256 "1d332e7e2900df34241680b316f4f6bd2fc378527514b198e4e8b034bdef8e5a"
 
   url "https://github.com/danielhopkins/apple-tools/releases/download/v#{version}/AppleTools-#{version}.dmg"
   name "AppleTools"
@@ -15,12 +15,11 @@ cask "apple-tools-app" do
   # Nothing falls through to Homebrew any more.
   #
   # ⚠️ It deliberately puts NO binary on PATH, which is why the design doc's
-  # `conflicts_with formula: "apple-tools"` is wrong here. A tool typed into a
-  # terminal is attributed to the TERMINAL, and the three disclaiming tools key
-  # their grant to the BINARY PATH — so exposing the bundled copies would ask
-  # the user to grant Calendar, Reminders and Contacts all over again, at a new
-  # path, while the formula's copies already hold them. Leave the formula to
-  # serve the terminal and let the app serve itself.
+  # `conflicts_with formula: "apple-tools"` is wrong here. The formula serves
+  # the terminal. For `reminders`, `apple-calendar` and `apple-contacts` its
+  # `apple` runs the copies in this bundle, because macOS keys those to the
+  # app's bundle id, so they use the app's grants and do NOT ask again. The
+  # formula's own copies are keyed to a path that changes with every version.
   depends_on macos: :sonoma
 
   app "AppleTools.app"
