@@ -30,17 +30,25 @@ cask "apple-tools-app" do
   uninstall launchctl: "com.boulderhopkins.apple-index",
             quit:      "com.boulderhopkins.apple-tools"
 
-  # 🛑 `zap` DELETES THE INDEX AND ITS KEY. The index holds the decoded
-  # plaintext of every email; leaving an encrypted image and a Keychain key
-  # behind after an uninstall is worse than deleting them.
+  # 🛑 `zap` REMOVES THE INDEX, NOT ITS KEY. The index holds the decoded
+  # plaintext of every email. The key stays in the login Keychain, and it opens
+  # the image in the Trash, or any backup of it. To delete the key:
+  #
+  #   security delete-generic-password -s com.boulderhopkins.apple-tools.index -a index-vault
   zap delete: "~/Library/Preferences/com.boulderhopkins.apple-tools.plist",
       trash:  [
         "~/Library/Application Support/apple-tools/app-diagnostics.json",
         "~/Library/Application Support/apple-tools/app-grants.json",
         "~/Library/Application Support/apple-tools/app-login-item.json",
         "~/Library/Application Support/apple-tools/app-state.json",
+        "~/Library/Application Support/apple-tools/index.creating",
+        "~/Library/Application Support/apple-tools/index.moving",
+        "~/Library/Application Support/apple-tools/index.new.sparsebundle",
         "~/Library/Application Support/apple-tools/index.sparsebundle",
         "~/Library/Application Support/apple-tools/lab-index.db",
+        "~/Library/Application Support/apple-tools/lab-index.db-journal",
+        "~/Library/Application Support/apple-tools/lab-index.db-shm",
+        "~/Library/Application Support/apple-tools/lab-index.db-wal",
         "~/Library/Application Support/apple-tools/logs",
       ]
 
@@ -69,5 +77,10 @@ cask "apple-tools-app" do
     disk image that only this app mounts, and it is readable by anything running
     as you WHILE THE APP IS OPEN. "Delete the Index" in the window removes it
     and its key.
+
+    `brew uninstall --zap` removes the index but keeps its key. To delete the
+    key:
+
+      security delete-generic-password -s com.boulderhopkins.apple-tools.index -a index-vault
   EOS
 end
