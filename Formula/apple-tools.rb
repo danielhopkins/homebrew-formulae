@@ -1,8 +1,8 @@
 class AppleTools < Formula
   desc "Local CLIs for Notes, Mail, Messages, Phone, Maps, Reminders, Calendar, Contacts"
   homepage "https://github.com/danielhopkins/apple-tools"
-  url "https://github.com/danielhopkins/apple-tools/releases/download/v26.1230.1/apple-tools-26.1230.1.tar.gz"
-  sha256 "0817449f27d80b75aee519116107ac1664ff0828fa0d95fe5ea6b55f0b8f49cc"
+  url "https://github.com/danielhopkins/apple-tools/releases/download/v26.1231.0/apple-tools-26.1231.0.tar.gz"
+  sha256 "7fff2c45481fee9764ec3d1a0f17e9e47dd2741d0f73f1e7c16d755ac7ccd947"
   license "MIT"
 
   depends_on :macos
@@ -78,12 +78,14 @@ class AppleTools < Formula
         apple-index refresh
 
       🛑 That index is NOT encrypted unless you also install the app, which
-      moves it into an AES-256 disk image keyed to your Keychain:
+      moves it into an AES-256 disk image when you first open it. The key is in
+      your Keychain:
         brew install --cask danielhopkins/formulae/apple-tools-app
       The app also refreshes the index on its own, every five minutes. Without
       it, `apple-index refresh` is a job you run by hand.
       Detail: #{HOMEBREW_PREFIX}/opt/apple-tools/libexec/index/SECURITY.md
-      Remove the index at any time with: apple-index forget
+      apple-index forget removes the index. If you use the app, use Delete the
+      Index in its window instead.
 
       Claude skills are installed to:
         #{HOMEBREW_PREFIX}/share/apple-tools/skills
