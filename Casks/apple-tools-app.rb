@@ -1,6 +1,6 @@
 cask "apple-tools-app" do
-  version "26.1230.1"
-  sha256 "1d332e7e2900df34241680b316f4f6bd2fc378527514b198e4e8b034bdef8e5a"
+  version "26.1231.0"
+  sha256 "82f2a98ebc3005e06c812e7a1d520dc8d223b878da777ed2e870e5891129d33d"
 
   url "https://github.com/danielhopkins/apple-tools/releases/download/v#{version}/AppleTools-#{version}.dmg"
   name "AppleTools"
